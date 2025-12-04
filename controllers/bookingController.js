@@ -1,8 +1,7 @@
 const pool = require("../database/db");
 
 function isValidEmail(email) {
-  // simple regex for basic validation
-  return typeof email === 'string' && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+   return typeof email === 'string' && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
 }
 
 function isValidDateString(dateStr) {
@@ -36,8 +35,7 @@ exports.createBooking = async (req, res) => {
       return res.status(400).json({ success: false, error: 'Cannot book a past date' });
     }
 
-    // Insert into Postgres bookings table
-    const insertQuery = `
+     const insertQuery = `
       INSERT INTO bookings (name, email, service, date)
       VALUES ($1, $2, $3, $4)
       RETURNING *;
